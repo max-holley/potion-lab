@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b3fd6">
+  <meta name="description" content="Potion Lab — a colourful educational potion-making game for children aged 6–12.">
+  <title>Potion Lab</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript><div class="noscript">Potion Lab needs JavaScript enabled to play.</div></noscript>
+
+  <div id="app" class="app-shell" data-cauldron="classic">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" type="button" aria-label="Potion Lab home">
+        <span class="brand-mark" aria-hidden="true">⚗️</span>
+        <span>
+          <strong>Potion Lab</strong>
+          <small id="chapterName">Apprentice Workshop</small>
+        </span>
+      </button>
+
+      <div class="progress-pills" aria-label="Progress">
+        <span class="pill" title="Stars"><span aria-hidden="true">⭐</span><b id="starCount">0</b></span>
+        <span class="pill" title="Coins"><span aria-hidden="true">🪙</span><b id="coinCount">0</b></span>
+      </div>
+
+      <nav class="topnav" aria-label="Game sections">
+        <button type="button" data-panel="book" aria-label="Open Potion Book">📖 <span>Potion Book</span></button>
+        <button type="button" data-panel="progress" aria-label="Open progress and rewards">🏆 <span>Progress</span></button>
+        <button type="button" data-panel="settings" aria-label="Open settings">⚙️ <span>Settings</span></button>
+      </nav>
+    </header>
+
+    <main class="game-layout">
+      <section class="customer-card" aria-labelledby="requestTitle">
+        <div class="customer-portrait" id="customerPortrait" aria-hidden="true">🧙‍♀️</div>
+        <div class="customer-copy">
+          <div class="eyebrow" id="customerName">Professor Puddlewick</div>
+          <h1 id="requestTitle">Your first potion request</h1>
+          <p id="requestText">Choose a request to begin.</p>
+          <div id="clueVisuals" class="clue-visuals" aria-label="Potion clues"></div>
+          <div class="request-actions">
+            <button id="hintBtn" class="btn btn-soft" type="button">💡 Hint</button>
+            <button id="nextRequestBtn" class="btn btn-primary" type="button">📜 New request</button>
+            <button id="experimentBtn" class="btn btn-soft" type="button">🔬 Experiment mode</button>
+          </div>
+          <p class="hint-box" id="hintBox" hidden></p>
+        </div>
+      </section>
+
+      <section class="lab" aria-label="Potion workstation">
+        <aside class="ingredient-panel" aria-labelledby="ingredientsHeading">
+          <div class="section-heading">
+            <h2 id="ingredientsHeading">Ingredient shelf</h2>
+            <span id="ingredientCount" class="mini-chip"></span>
+          </div>
+          <div id="ingredientShelf" class="ingredient-shelf"></div>
+
+          <div class="measuring-card" aria-labelledby="measureHeading">
+            <div class="measure-icon" aria-hidden="true">🥄</div>
+            <div class="measure-controls">
+              <span id="measureHeading" class="label">Measuring scoop</span>
+              <div class="stepper">
+                <button id="measureDown" type="button" aria-label="Use a smaller measure">−</button>
+                <output id="measureOutput" aria-live="polite">1 scoop</output>
+                <button id="measureUp" type="button" aria-label="Use a larger measure">+</button>
+              </div>
+              <button id="addIngredientBtn" class="btn btn-primary full" type="button">Add selected ingredient</button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="workbench" aria-labelledby="workbenchHeading">
+          <h2 id="workbenchHeading" class="sr-only">Cauldron workbench</h2>
+
+          <div class="thermometer-card" aria-label="Current cauldron temperature">
+            <span class="thermo-icon" aria-hidden="true">🌡️</span>
+            <div>
+              <span class="label">Temperature</span>
+              <strong><span id="tempValue">20</span>°C</strong>
+            </div>
+            <div class="temp-gauge" aria-hidden="true"><span id="tempGaugeFill"></span></div>
+          </div>
+
+          <div class="cauldron-zone">
+            <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+            <div class="lab-decor" id="labDecor" aria-hidden="true"></div>
+            <div id="failureEffect" class="failure-effect" aria-hidden="true"></div>
+            <div class="cauldron" id="cauldron" aria-label="Potion cauldron">
+              <div class="cauldron-rim"></div>
+              <div class="liquid" id="liquid">
+                <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
+              </div>
+              <div class="cauldron-body"><span class="cauldron-shine"></span></div>
+              <div class="cauldron-leg left"></div><div class="cauldron-leg right"></div>
+            </div>
+            <div class="flame" id="flame" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="cauldron-status" id="cauldronStatus" aria-live="polite">The cauldron is empty.</p>
+          </div>
+
+          <div class="mix-list-wrap">
+            <div class="section-heading compact"><h3>In the cauldron</h3><button id="resetBtn" class="text-btn" type="button">Empty</button></div>
+            <div id="mixList" class="mix-list"><span class="empty-note">Add an ingredient to begin.</span></div>
+          </div>
+        </section>
+
+        <aside class="controls-panel" aria-label="Potion controls">
+          <div class="control-card">
+            <h2>Heat & cool</h2>
+            <div class="big-controls">
+              <button id="coolBtn" class="tactile cool" type="button"><span aria-hidden="true">❄️</span><b>Cool</b><small>−10°C</small></button>
+              <button id="heatBtn" class="tactile heat" type="button"><span aria-hidden="true">🔥</span><b>Heat</b><small>+10°C</small></button>
+            </div>
+          </div>
+
+          <div class="control-card">
+            <h2>Mixing</h2>
+            <button id="stirBtn" class="tactile stir full" type="button"><span class="spoon" aria-hidden="true">🥄</span><b>Stir</b><small><span id="stirCount">0</span> times</small></button>
+          </div>
+
+          <div class="control-card bottle-card">
+            <div class="bottle-preview" id="bottlePreview" aria-hidden="true"><span></span></div>
+            <button id="bottleBtn" class="btn btn-success full" type="button">🧪 Bottle potion</button>
+            <small>Ready when you are. Mistakes are experiments too!</small>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="game-footer">
+      <span>Keyboard: <kbd>H</kbd> hint · <kbd>S</kbd> stir · <kbd>↑</kbd>/<kbd>↓</kbd> heat/cool · <kbd>B</kbd> bottle</span>
+      <span id="saveIndicator" aria-live="polite">Saved locally</span>
+    </footer>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="panelDialog" class="panel-dialog">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div><span id="dialogEyebrow" class="eyebrow">Potion Lab</span><h2 id="dialogTitle">Potion Book</h2></div>
+        <button id="closeDialogBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </header>
+      <div id="dialogContent" class="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <dialog id="resultDialog" class="result-dialog">
+    <div class="result-shell">
+      <div id="resultArt" class="result-art" aria-hidden="true">✨</div>
+      <h2 id="resultTitle">Potion complete!</h2>
+      <p id="resultText"></p>
+      <div id="resultLearning" class="learning-note"></div>
+      <div id="resultRewards" class="reward-row"></div>
+      <div class="result-actions">
+        <button id="resultRetryBtn" class="btn btn-soft" type="button">Try again</button>
+        <button id="resultContinueBtn" class="btn btn-primary" type="button">Continue</button>
+      </div>
+    </div>
+  </dialog>
+
+  <input id="importInput" type="file" accept="application/json,.json" hidden>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
