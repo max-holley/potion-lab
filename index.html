@@ -90,15 +90,19 @@
             <div class="sparkles" id="sparkles" aria-hidden="true"></div>
             <div class="lab-decor" id="labDecor" aria-hidden="true"></div>
             <div id="failureEffect" class="failure-effect" aria-hidden="true"></div>
-            <div class="cauldron" id="cauldron" aria-label="Potion cauldron">
-              <div class="cauldron-rim"></div>
-              <div class="liquid" id="liquid">
+            <button class="cauldron" id="cauldron" type="button" aria-label="Stir potion in cauldron" aria-describedby="cauldronTapHint cauldronStatus">
+              <span class="cauldron-rim"></span>
+              <span class="liquid" id="liquid">
                 <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
-              </div>
-              <div class="cauldron-body"><span class="cauldron-shine"></span></div>
-              <div class="cauldron-leg left"></div><div class="cauldron-leg right"></div>
-            </div>
-            <div class="flame" id="flame" aria-hidden="true"><i></i><i></i><i></i></div>
+              </span>
+              <span class="stirring-spoon" aria-hidden="true">
+                <i class="spoon-handle"></i><i class="spoon-bowl"></i>
+              </span>
+              <span class="cauldron-body"><span class="cauldron-shine"></span></span>
+              <span class="cauldron-leg left"></span><span class="cauldron-leg right"></span>
+            </button>
+            <div class="flame" id="flame" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="cauldron-tap-hint" id="cauldronTapHint"><span aria-hidden="true">↻</span> Tap cauldron to mix <strong><span id="stirCount">0</span> stirs</strong></p>
             <p class="cauldron-status" id="cauldronStatus" aria-live="polite">The cauldron is empty.</p>
           </div>
 
@@ -115,11 +119,6 @@
               <button id="coolBtn" class="tactile cool" type="button"><span aria-hidden="true">❄️</span><b>Cool</b><small>−10°C</small></button>
               <button id="heatBtn" class="tactile heat" type="button"><span aria-hidden="true">🔥</span><b>Heat</b><small>+10°C</small></button>
             </div>
-          </div>
-
-          <div class="control-card">
-            <h2>Mixing</h2>
-            <button id="stirBtn" class="tactile stir full" type="button"><span class="spoon" aria-hidden="true">🥄</span><b>Stir</b><small><span id="stirCount">0</span> times</small></button>
           </div>
 
           <div class="control-card bottle-card">

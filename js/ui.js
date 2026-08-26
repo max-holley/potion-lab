@@ -7,7 +7,7 @@ export class GameUI {
     this.store = store;
     this.els = Object.fromEntries([
       'app','chapterName','starCount','coinCount','customerPortrait','customerName','requestTitle','requestText','clueVisuals','hintBox',
-      'ingredientShelf','ingredientCount','measureOutput','tempValue','tempGaugeFill','liquid','bottlePreview','flame','cauldronStatus','mixList','stirCount',
+      'ingredientShelf','ingredientCount','measureOutput','tempValue','tempGaugeFill','liquid','bottlePreview','flame','cauldron','cauldronStatus','mixList','stirCount',
       'toastRegion','panelDialog','dialogEyebrow','dialogTitle','dialogContent','resultDialog','resultArt','resultTitle','resultText','resultLearning','resultRewards',
       'saveIndicator','failureEffect','sparkles','labDecor'
     ].map(id => [id, document.getElementById(id)]));
@@ -103,6 +103,7 @@ export class GameUI {
     this.els.tempValue.textContent = mixture.temperature;
     this.els.tempGaugeFill.style.width = `${Math.max(2, mixture.temperature)}%`;
     this.els.stirCount.textContent = mixture.stirCount;
+    this.els.cauldron.setAttribute('aria-label', `Stir potion in cauldron. Stirred ${mixture.stirCount} time${mixture.stirCount === 1 ? '' : 's'}.`);
     this.els.liquid.style.background = mixture.colour;
     this.els.liquid.style.boxShadow = `inset 0 7px 12px rgba(255,255,255,.25), 0 0 18px ${mixture.colour}88`;
     this.els.bottlePreview.querySelector('span').style.background = mixture.colour;
@@ -146,10 +147,23 @@ export class GameUI {
   }
 
   animateStir() {
-    const button = document.getElementById('stirBtn');
-    button.classList.remove('stirring');
-    void button.offsetWidth;
-    button.classList.add('stirring');
+    const cauldron = this.els.cauldron;
+    if (cauldron.classList.contains('stirring')) return false;
+
+    const spoon = cauldron.querySelector('.stirring-spoon');
+    cauldron.classList.add('stirring');
+    cauldron.setAttribute('aria-busy', 'true');
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      cauldron.classList.remove('stirring');
+      cauldron.removeAttribute('aria-busy');
+    };
+    spoon.addEventListener('animationend', finish, { once: true });
+    setTimeout(finish, 1100);
+    return true;
   }
 
   toast(message) {

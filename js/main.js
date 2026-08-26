@@ -55,7 +55,7 @@ function bindControls() {
   document.getElementById('addIngredientBtn').addEventListener('click', addSelectedIngredient);
   document.getElementById('heatBtn').addEventListener('click', () => adjustTemp(10));
   document.getElementById('coolBtn').addEventListener('click', () => adjustTemp(-10));
-  document.getElementById('stirBtn').addEventListener('click', doStir);
+  document.getElementById('cauldron').addEventListener('click', doStir);
   document.getElementById('resetBtn').addEventListener('click', resetMixture);
   document.getElementById('bottleBtn').addEventListener('click', bottlePotion);
   document.getElementById('hintBtn').addEventListener('click', showHint);
@@ -147,10 +147,10 @@ function adjustTemp(delta) {
 }
 
 function doStir() {
+  if (!ui.animateStir()) return;
   stir(mixture);
   store.recordStir();
   audio.stir();
-  ui.animateStir();
   ui.sparkle(3);
   render();
 }
